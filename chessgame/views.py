@@ -111,6 +111,20 @@ def make_move(request):
             board = BoardUtils.fen_to_board(fen)
 
             move = MoveFactory.create_move(board, source_square, destination_square)
+            # Move can be a list if there are promotions
+            if isinstance(move, list):
+                # For simplicity, just pick the first promotion move
+                transition_boards = []
+                for m in move:
+                    move_transition = board.get_current_player().make_move(m)
+                    if move_transition.status == MoveTransition.MoveStatus.DONE:
+                        updated_board = move_transition.get_transition_board()
+                        new_fen = BoardUtils.generate_fen(updated_board)
+                        transition_boards.append(new_fen)
+
+                return JsonResponse({'status': 'success', 'fen': transition_boards})
+
+
 
             if isinstance(move, NoneMove):
                 return JsonResponse({'status': 'error', 'message': 'Invalid move'}, status=400)

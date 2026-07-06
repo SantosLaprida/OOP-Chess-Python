@@ -1,0 +1,13 @@
+
+
+
+
+class Move:
+    def __init__(self, board, moved_piece, destination_coordinate, strategy: MoveExecutionStrategy):
+        self.board = board
+        self.moved_piece = moved_piece
+        self.destination_coordinate = destination_coordinate
+        self.strategy = strategy
+
+    def execute(self):
+        return self.strategy.execute(self.board, self.moved_piece, self.destination_coordinate)

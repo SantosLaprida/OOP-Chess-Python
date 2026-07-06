@@ -70,6 +70,12 @@ async function handleSquareClick(
   }
 }
 
+
+// function handlePromotionChoice(){
+//   return;
+// }
+
+
 function highlightSquare(index, squares, highlight) {
   squares[index].classList.toggle("highlight", highlight);
 }

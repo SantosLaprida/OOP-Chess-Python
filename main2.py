@@ -62,15 +62,17 @@ def main():
 
                         piece = initial_board.get_square(10).get_piece()
                         print(piece)
+
+                        piece_poisiton = piece.get_piece_position()
+                        print(f"Type of piece position is {type(piece_poisiton)}")
+
+                        print(f"piece position is {piece.get_piece_position()}")
                         print(piece.is_first_move)
 
 
     
 
     
-
-    print(BoardUtils.generate_fen(initial_board))
-
 
 if __name__ == '__main__':
     main()

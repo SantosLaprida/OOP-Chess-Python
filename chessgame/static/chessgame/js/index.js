@@ -42,6 +42,10 @@ async function handleMove(from, to, squares, gameState) {
     const data = await response.json();
 
     if (data.status === "success") {
+      if (Array.isArray(data.fen)) {
+        alert("Multiple promotion options available. Please specify.");
+        return;
+      }
       gameState.currentFen = data.fen;
       updateBoard(gameState.currentFen, squares);
     }

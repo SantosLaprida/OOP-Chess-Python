@@ -54,7 +54,7 @@ class Piece(ABC):
 
     def __eq__(self, other):
 
-        if self.piece_type != other.piece_type:
+        if self.get_piece_type() != other.get_piece_type():
             return False
         if self.piece_alliance != other.piece_alliance:
             return False

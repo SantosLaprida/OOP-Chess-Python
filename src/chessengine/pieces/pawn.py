@@ -122,7 +122,7 @@ class Pawn(Piece):
         return legalMoves
     
 
-    def move_piece(self, move):
+    def move_piece(self, move, promoted_piece=None):
 
         from chessengine.pieces.knight import Knight
         from chessengine.pieces.bishop import Bishop
@@ -137,40 +137,44 @@ class Pawn(Piece):
                                                  PawnPromotionRookMoveAttack, 
                                                  PawnPromotionQueenMoveAttack)
 
-        if move.is_promotion_move():
-            if isinstance(move, PawnPromotionKnightMoveNormal):
-                moved_piece = Knight(move.get_destination_coordinate(), move.get_moved_piece().get_piece_alliance())
-                moved_piece.is_first_move = False
-                return moved_piece
-            if isinstance(move, PawnPromotionBishopMoveNormal):
-                moved_piece = Bishop(move.get_destination_coordinate(), move.get_moved_piece().get_piece_alliance())
-                moved_piece.is_first_move = False
-                return moved_piece
-            if isinstance(move, PawnPromotionRookMoveNormal):
-                moved_piece = Rook(move.get_destination_coordinate(), move.get_moved_piece().get_piece_alliance())
-                moved_piece.is_first_move = False
-                return moved_piece
-            if isinstance(move, PawnPromotionQueenMoveNormal):
-                moved_piece = Queen(move.get_destination_coordinate(), move.get_moved_piece().get_piece_alliance())
-                moved_piece.is_first_move = False
-                return moved_piece
+        if promoted_piece:
+            pass
+
+
+        # if move.is_promotion_move():
+        #     if isinstance(move, PawnPromotionKnightMoveNormal):
+        #         moved_piece = Knight(move.get_destination_coordinate(), move.get_moved_piece().get_piece_alliance())
+        #         moved_piece.is_first_move = False
+        #         return moved_piece
+        #     if isinstance(move, PawnPromotionBishopMoveNormal):
+        #         moved_piece = Bishop(move.get_destination_coordinate(), move.get_moved_piece().get_piece_alliance())
+        #         moved_piece.is_first_move = False
+        #         return moved_piece
+        #     if isinstance(move, PawnPromotionRookMoveNormal):
+        #         moved_piece = Rook(move.get_destination_coordinate(), move.get_moved_piece().get_piece_alliance())
+        #         moved_piece.is_first_move = False
+        #         return moved_piece
+        #     if isinstance(move, PawnPromotionQueenMoveNormal):
+        #         moved_piece = Queen(move.get_destination_coordinate(), move.get_moved_piece().get_piece_alliance())
+        #         moved_piece.is_first_move = False
+        #         return moved_piece
             
-            if isinstance(move, PawnPromotionKnightMoveAttack):
-                moved_piece = Knight(move.get_destination_coordinate(), move.get_moved_piece().get_piece_alliance())
-                moved_piece.is_first_move = False
-                return moved_piece
-            if isinstance(move, PawnPromotionBishopMoveAttack):
-                moved_piece = Bishop(move.get_destination_coordinate(), move.get_moved_piece().get_piece_alliance())
-                moved_piece.is_first_move = False
-                return moved_piece
-            if isinstance(move, PawnPromotionRookMoveAttack):
-                moved_piece = Rook(move.get_destination_coordinate(), move.get_moved_piece().get_piece_alliance())
-                moved_piece.is_first_move = False
-                return moved_piece
-            if isinstance(move, PawnPromotionQueenMoveAttack):
-                moved_piece = Queen(move.get_destination_coordinate(), move.get_moved_piece().get_piece_alliance())
-                moved_piece.is_first_move = False
-                return moved_piece
+        #     if isinstance(move, PawnPromotionKnightMoveAttack):
+        #         moved_piece = Knight(move.get_destination_coordinate(), move.get_moved_piece().get_piece_alliance())
+        #         moved_piece.is_first_move = False
+        #         return moved_piece
+        #     if isinstance(move, PawnPromotionBishopMoveAttack):
+        #         moved_piece = Bishop(move.get_destination_coordinate(), move.get_moved_piece().get_piece_alliance())
+        #         moved_piece.is_first_move = False
+        #         return moved_piece
+        #     if isinstance(move, PawnPromotionRookMoveAttack):
+        #         moved_piece = Rook(move.get_destination_coordinate(), move.get_moved_piece().get_piece_alliance())
+        #         moved_piece.is_first_move = False
+        #         return moved_piece
+        #     if isinstance(move, PawnPromotionQueenMoveAttack):
+        #         moved_piece = Queen(move.get_destination_coordinate(), move.get_moved_piece().get_piece_alliance())
+        #         moved_piece.is_first_move = False
+        #         return moved_piece
 
         moved_pawn = Pawn(move.get_destination_coordinate(), move.get_moved_piece().get_piece_alliance())
         moved_pawn.is_first_move = False

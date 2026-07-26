@@ -37,9 +37,6 @@ fen notation:   first string -> board.
 
 
 
-
-
-
 								
 								
 			

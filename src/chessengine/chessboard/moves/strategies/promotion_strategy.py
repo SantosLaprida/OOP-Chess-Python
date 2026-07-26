@@ -1,6 +1,7 @@
 from chessengine.chessboard.moves.strategies.execution_strategy import MoveExecutionStrategy
 from chessengine.chessboard.boardutils import BoardUtils
 from chessengine.chessboard.board import Board
+from chessengine.chessboard.alliance import Alliance
 
 
 class PromotionMoveStrategy(MoveExecutionStrategy):
@@ -27,7 +28,7 @@ class PromotionMoveStrategy(MoveExecutionStrategy):
         builder.set_castling_rights(K, Q, k, q)
 
 
-        builder.set_piece(moved_piece.move_piece(move)) 
+        builder.set_piece(moved_piece.move_piece(move, self.promoted_piece)) 
         builder.set_move_maker(board.get_current_player().get_opponent().get_alliance())
 
         if board.get_current_player().get_alliance() == Alliance.BLACK:

@@ -30,7 +30,7 @@ class Knight(Piece):
                     or (self.is_seventh_column_exclusion(self.piece_position, currentCandidate)) or (self.is_eight_column_exclusion(self.piece_position, currentCandidate))):
                     continue
 
-                candidateDestinationSquare = board.get_square(candidateDestinationCoordinate) # get_square is yet to be implemented in board
+                candidateDestinationSquare = board.get_square(candidateDestinationCoordinate) 
 
                 if (candidateDestinationSquare.is_square_occupied() == False):
                     

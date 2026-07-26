@@ -2,6 +2,7 @@ from chessengine.chessboard.moves.strategies.execution_strategy import MoveExecu
 from chessengine.chessboard.boardutils import BoardUtils
 from chessengine.chessboard.board import Board
 from chessengine.chessboard.alliance import Alliance
+from chessengine.pieces.pawn import Pawn
 
 
 class EnPassantMoveStrategy(MoveExecutionStrategy):
@@ -17,8 +18,14 @@ class EnPassantMoveStrategy(MoveExecutionStrategy):
             if not attacked_piece == piece:
                 builder.set_piece(piece)
 
-        moved_pawn = moved_piece.move_piece(move)
-        builder.set_piece(moved_pawn)
+        print("destination coordinate: ", destination_coordinate)
+        pawn = Pawn(destination_coordinate, moved_piece.get_piece_alliance())
+        
+
+        # moved_pawn = moved_piece.move_piece(move)
+        # print(f"Moved pawn: {moved_pawn.get_piece_position()}")
+        builder.set_piece(pawn)
+        print(f"Moved pawn: {pawn.get_piece_position()}")
         builder.set_move_maker(board.get_current_player().get_opponent().get_alliance())
 
         if board.get_current_player().get_alliance() == Alliance.BLACK:

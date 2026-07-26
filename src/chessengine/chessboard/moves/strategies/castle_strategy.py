@@ -6,7 +6,6 @@ from chessengine.pieces.rook import Rook
 
 class CastleMoveStrategy(MoveExecutionStrategy):
 
-
     def execute(self, board, moved_piece, destination_coordinate, move, castle_rook, castle_rook_destination):
         builder = Board.Builder()
 

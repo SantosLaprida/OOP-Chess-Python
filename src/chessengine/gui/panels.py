@@ -94,7 +94,10 @@ class SquarePanel(FloatLayout):
             if self.board_panel.source_square is None:
                 self.board_panel.source_square = board.get_square(self.square_id) # Assign source square
                 self.board_panel.moved_piece = self.board_panel.source_square.get_piece() # Assign piece
-                
+
+                print(f"Legal moves for piece {self.board_panel.moved_piece}:")
+                for move in self.board_panel.moved_piece.calculate_legal_moves(board):
+                    print(f"  {move}")
 
                 if self.board_panel.moved_piece is None:
                     self.board_panel.source_square = None
@@ -129,7 +132,7 @@ class SquarePanel(FloatLayout):
                     if move_transition.status == MoveTransition.MoveStatus.DONE:
                         self.board_panel.board = move_transition.get_transition_board()
                         self.board_panel.assign_all_square_piece_icons()
-                        print("Move done")
+                        print("Move done!!!!")
                         fen = BoardUtils.generate_fen(self.board_panel.board)
                         print(fen)
 
